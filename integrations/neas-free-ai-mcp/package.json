@@ -1,0 +1,15 @@
+{
+  "name": "@neas/free-ai-github-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NEAS local free-first AI and approval-gated GitHub MCP server",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "4.3.6"
+  }
+}
