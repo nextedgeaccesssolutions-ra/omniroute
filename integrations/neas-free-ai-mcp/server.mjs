@@ -3,7 +3,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 const OLLAMA_BASE_URL = (process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434").replace(/\/$/, "");
-const OLLAMA_DEFAULT_MODEL = process.env.OLLAMA_DEFAULT_MODEL || "lfm3:1.7b";
+const OLLAMA_DEFAULT_MODEL = process.env.OLLAMA_DEFAULT_MODEL || "qwen2.5-coder:1.5b";
 const OMNIROUTE_BASE_URL = (process.env.OMNIROUTE_BASE_URL || "http://127.0.0.1:20128").replace(/\/$/, "");
 const GITHUB_OWNER = process.env.GITHUB_OWNER || "nextedgeaccesssolutions-ra";
 const GITHUB_API = "https://api.github.com";
@@ -120,7 +120,12 @@ server.registerTool(
     try {
       if (provider === "ollama") {
         const available = await ollamaModels();
-        const selected = model || OLLAMA_DEFAULT_MODEL;
+        const preferred = ["qwen2.5-coder:1.5b", "qwen3.5:4b-codex", "qwen3.5:4b"];
+        const selected = model || (
+          available.some((m) => m.name === OLLAMA_DEFAULT_MODEL)
+            ? OLLAMA_DEFAULT_MODEL
+            : preferred.find((name) => available.some((m) => m.name === name)) || available[0]?.name
+        );
         if (!available.some((m) => m.name === selected)) {
           throw new Error(`Model ${selected} is not installed in Ollama. Installed: ${available.map((m) => m.name).join(", ")}`);
         }
@@ -154,7 +159,7 @@ server.registerTool(
 
       const apiKey = process.env.OMNIROUTE_API_KEY;
       if (!apiKey) throw new Error("OMNIROUTE_API_KEY is not configured. Use provider=ollama for free local inference.");
-      const selected = model || "ollama-local/lfm3:1.7b";
+      const selected = model || "ollama-local/qwen2.5-coder:1.5b";
       if (!selected.startsWith("ollama-local/")) throw new Error("NEAS policy blocks non-local OmniRoute models in omniroute_local mode.");
       const messages = [];
       if (system) messages.push({ role: "system", content: system });
