@@ -13,7 +13,7 @@ const transport = new StdioClientTransport({
   env: {
     ...process.env,
     OLLAMA_BASE_URL: "http://127.0.0.1:11434",
-    OLLAMA_DEFAULT_MODEL: "qwen2.5-coder:1.5b",
+    OLLAMA_DEFAULT_MODEL: "model-not-installed-fallback-check",
     GITHUB_OWNER: "nextedgeaccesssolutions-ra",
   },
 });
