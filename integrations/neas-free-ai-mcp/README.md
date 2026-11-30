@@ -16,7 +16,7 @@ A local, approval-gated MCP server for NEAS development workflows. It runs on th
 
 ## Cost and safety policy
 
-- Default inference uses the local Ollama endpoint at http://127.0.0.1:11434 and the installed lfm3:1.7b model. This does not consume API credits; local electricity and hardware are still used.
+- Default inference uses the local Ollama endpoint at http://127.0.0.1:11434 and the installed qwen2.5-coder:1.5b model. This does not consume API credits; local electricity and hardware are still used.
 - OpenRouter inference is optional. The server fetches the public model catalogue and rejects models unless they are listed as zero-priced or have a :free suffix. An OPENROUTER_API_KEY is still required, and free endpoints can be rate-limited or unavailable.
 - The optional OmniRoute mode accepts only model IDs beginning with ollama-local/; it requires OMNIROUTE_API_KEY. Other OmniRoute providers are blocked in this MCP's free-only mode.
 - GitHub public repository reads do not require a token. Private repository access and write actions require GITHUB_TOKEN.
@@ -42,7 +42,7 @@ Restart each client after installation. Existing MCP servers are preserved.
 | Variable | Default | Use |
 | --- | --- | --- |
 | OLLAMA_BASE_URL | http://127.0.0.1:11434 | Local Ollama |
-| OLLAMA_DEFAULT_MODEL | lfm3:1.7b | Default local model |
+| OLLAMA_DEFAULT_MODEL | qwen2.5-coder:1.5b | Default local model |
 | OMNIROUTE_BASE_URL | http://127.0.0.1:20128 | Local OmniRoute |
 | OMNIROUTE_API_KEY | unset | Optional OmniRoute gateway authentication |
 | OPENROUTER_API_KEY | unset | Optional OpenRouter free-model inference |
