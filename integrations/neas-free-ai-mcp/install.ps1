@@ -13,7 +13,7 @@ if (-not (Test-Path (Join-Path $repoRoot "node_modules\@modelcontextprotocol\sdk
 
 $envArgs = @(
   "OLLAMA_BASE_URL=http://127.0.0.1:11434",
-  "OLLAMA_DEFAULT_MODEL=lfm3:1.7b",
+  "OLLAMA_DEFAULT_MODEL=qwen2.5-coder:1.5b",
   "OMNIROUTE_BASE_URL=http://127.0.0.1:20128",
   "GITHUB_OWNER=nextedgeaccesssolutions-ra"
 )
@@ -49,7 +49,7 @@ $servers["neas-free-ai"] = @{
   args = @($server)
   env = @{
     OLLAMA_BASE_URL = "http://127.0.0.1:11434"
-    OLLAMA_DEFAULT_MODEL = "lfm3:1.7b"
+    OLLAMA_DEFAULT_MODEL = "qwen2.5-coder:1.5b"
     OMNIROUTE_BASE_URL = "http://127.0.0.1:20128"
     GITHUB_OWNER = "nextedgeaccesssolutions-ra"
   }
@@ -59,7 +59,7 @@ $config | ConvertTo-Json -Depth 30 | Set-Content -Path $configPath -Encoding UTF
 
 Write-Host ""
 Write-Host "NEAS Free AI MCP registration finished."
-Write-Host "Default inference: local Ollama / lfm3:1.7b (no API credit)."
+Write-Host "Default inference: local Ollama / qwen2.5-coder:1.5b (no API credit)."
 Write-Host "OpenRouter free inference requires OPENROUTER_API_KEY in the MCP client environment."
 Write-Host "GitHub public reads are enabled; GitHub writes require GITHUB_TOKEN and approved=true."
 Write-Host "Restart Claude Code, Codex, and Claude Desktop/Cowork to load the MCP server."
